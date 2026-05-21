@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Private Player</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            width: 100%;
+            max-height: 100vh;
+            outline: none;
+        }
+
+        /* Forces the native browser full-screen button to show up on mobile devices */
+        video::-webkit-media-controls-fullscreen-button {
+            display: inline-flex !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-container">
+        <video 
+            id="myVideo"
+            controls 
+            autoplay 
+            controlsList="nodownload" 
+            oncontextmenu="return false;">
+            <source src="https://vdownload-44.sb-cd.com/1/2/12170773-1080p.mp4?secure=4Z2EduDvEegxs4m0TL8A-Q,1779411114&amp;m=44&amp;d=1&amp;_tid=12170773" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        // Double-tap or double-click the video to instantly go full-screen
+        const video = document.getElementById('myVideo');
+        
+        video.addEventListener('dblclick', function() {
+            if (!document.fullscreenElement) {
+                if (video.requestFullscreen) {
+                    video.requestFullscreen();
+                } else if (video.webkitRequestFullscreen) { /* Safari / iOS support */
+                    video.webkitRequestFullscreen();
+                } else if (video.msRequestFullscreen) {
+                    video.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
